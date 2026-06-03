@@ -1,0 +1,696 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>高校入試 公民速読トレーニング</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&family=Noto+Serif+JP:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #f0f4f8;
+    --paper: #ffffff;
+    --ink: #1a2332;
+    --ink-mid: #3d5166;
+    --ink-light: #6b8299;
+    --accent: #1a5fa8;
+    --accent2: #0d9276;
+    --accent3: #c85a1a;
+    --border: #d0dce8;
+    --border-light: #e8f0f8;
+    --gold: #e8a020;
+    --font-size: 16px;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: var(--font-size);
+    min-height: 100vh;
+    line-height: 1.7;
+  }
+
+  /* ヘッダー */
+  header {
+    background: linear-gradient(135deg, #1a2f5a 0%, #1a5fa8 100%);
+    color: #fff;
+    padding: 1.2rem 1.5rem 1rem;
+    text-align: center;
+    position: relative;
+    box-shadow: 0 3px 12px rgba(26,47,90,0.3);
+  }
+  header::after {
+    content: '';
+    display: block;
+    height: 3px;
+    background: linear-gradient(90deg, var(--accent2), var(--gold), var(--accent2));
+    margin-top: 1rem;
+  }
+  .back-link {
+    position: absolute;
+    top: 1rem; left: 1.2rem;
+    font-size: 0.78rem;
+    color: rgba(255,255,255,0.7);
+    text-decoration: none;
+    transition: color 0.15s;
+  }
+  .back-link:hover { color: #fff; }
+  header h1 {
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: clamp(1.1rem, 4vw, 1.7rem);
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    margin-bottom: 0.2rem;
+  }
+  header p { font-size: 0.78rem; color: rgba(255,255,255,0.75); letter-spacing: 0.08em; }
+
+  .container { max-width: 820px; margin: 0 auto; padding: 1.2rem 1rem 3rem; }
+
+  /* 作品選択 */
+  .section-label {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--ink-light);
+    letter-spacing: 0.15em;
+    margin-bottom: 0.6rem;
+    text-transform: uppercase;
+  }
+  .work-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 0.6rem;
+    margin-bottom: 1.2rem;
+  }
+  .work-btn {
+    padding: 0.7rem 0.8rem;
+    border: 2px solid var(--border);
+    border-radius: 8px;
+    background: var(--paper);
+    color: var(--ink);
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.8rem;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.15s;
+    line-height: 1.4;
+  }
+  .work-btn:hover { border-color: var(--accent); background: #f0f6ff; }
+  .work-btn.active {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(26,95,168,0.3);
+  }
+  .work-btn-cat {
+    display: block;
+    font-size: 0.65rem;
+    opacity: 0.75;
+    margin-bottom: 0.2rem;
+  }
+  .work-btn-title { font-weight: 700; display: block; }
+  .work-btn-info { font-size: 0.65rem; opacity: 0.65; display: block; margin-top: 0.2rem; }
+
+  /* コントロール */
+  .control-bar {
+    background: var(--ink);
+    border-radius: 10px;
+    padding: 0.9rem 1.2rem;
+    margin-bottom: 1.2rem;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
+    box-shadow: 0 4px 16px rgba(26,35,50,0.2);
+  }
+  .speed-group {
+    display: flex;
+    align-items: center;
+    gap: 0.6rem;
+    flex: 1;
+    min-width: 180px;
+  }
+  .speed-group label { font-size: 0.75rem; color: #8aaac8; white-space: nowrap; }
+  .speed-slider {
+    flex: 1;
+    -webkit-appearance: none;
+    height: 4px;
+    border-radius: 2px;
+    background: #2a3f5a;
+    outline: none;
+  }
+  .speed-slider::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px; height: 16px;
+    border-radius: 50%;
+    background: var(--gold);
+    cursor: pointer;
+  }
+  .speed-label { font-size: 0.75rem; color: var(--gold); min-width: 4em; text-align: right; }
+
+  .font-group {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+  .font-group label { font-size: 0.75rem; color: #8aaac8; }
+  .font-btn {
+    width: 28px; height: 28px;
+    border: 1px solid #3a5070;
+    border-radius: 4px;
+    background: transparent;
+    color: #8aaac8;
+    cursor: pointer;
+    font-family: 'Noto Sans JP', sans-serif;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.15s;
+  }
+  .font-btn:hover { background: #2a3f5a; color: #fff; }
+  .font-btn.s { font-size: 10px; }
+  .font-btn.m { font-size: 13px; }
+  .font-btn.l { font-size: 17px; }
+  .font-btn.active-size { background: #2a6096; color: #fff; border-color: var(--accent); }
+
+  .ctrl-btns { display: flex; gap: 0.5rem; }
+  .btn-start {
+    padding: 0.5rem 1.2rem;
+    background: #e8a020;
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: background 0.15s;
+  }
+  .btn-start:hover { background: #c88010; }
+  .btn-reset {
+    padding: 0.5rem 0.9rem;
+    background: transparent;
+    color: #8aaac8;
+    border: 1px solid #3a5070;
+    border-radius: 6px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.85rem;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: all 0.15s;
+  }
+  .btn-reset:hover { background: #2a3f5a; color: #fff; }
+
+  /* 読書エリア */
+  .reading-card {
+    background: var(--paper);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,35,50,0.1);
+    margin-bottom: 1.2rem;
+  }
+  .reading-bar {
+    background: var(--ink);
+    color: #c8daf0;
+    padding: 0.6rem 1.2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-size: 0.78rem;
+  }
+  .reading-bar-title { font-weight: 700; letter-spacing: 0.05em; }
+  .reading-bar-right { display: flex; align-items: center; gap: 1rem; }
+  .progress-bar-wrap {
+    width: 100px;
+    height: 4px;
+    background: #2a3f5a;
+    border-radius: 2px;
+    overflow: hidden;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    background: var(--gold);
+    border-radius: 2px;
+    transition: width 0.3s;
+    width: 0%;
+  }
+  .progress-pct { color: var(--gold); min-width: 2.5em; text-align: right; }
+
+  /* スクロールウィンドウ */
+  .scroll-win {
+    height: 240px;
+    overflow: hidden;
+    position: relative;
+    background: #fff;
+  }
+  .scroll-win::before,
+  .scroll-win::after {
+    content: '';
+    position: absolute;
+    left: 0; right: 0;
+    height: 70px;
+    z-index: 2;
+    pointer-events: none;
+  }
+  .scroll-win::before {
+    top: 0;
+    background: linear-gradient(to bottom, #fff 30%, transparent);
+  }
+  .scroll-win::after {
+    bottom: 0;
+    background: linear-gradient(to top, #fff 30%, transparent);
+  }
+  .focus-line {
+    position: absolute;
+    top: 50%;
+    left: 0; right: 0;
+    height: 2.4em;
+    transform: translateY(-50%);
+    background: rgba(26,95,168,0.06);
+    border-top: 1.5px solid rgba(26,95,168,0.2);
+    border-bottom: 1.5px solid rgba(26,95,168,0.2);
+    z-index: 1;
+    pointer-events: none;
+  }
+  .scroll-content {
+    padding: 120px 2.5rem;
+    font-family: 'Noto Serif JP', serif;
+    font-size: var(--font-size);
+    line-height: 2.4em;
+    color: var(--ink);
+    transition: transform 0.25s linear;
+  }
+  .scroll-content .term {
+    color: var(--accent);
+    font-weight: 700;
+  }
+  .waiting {
+    position: absolute;
+    inset: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    gap: 0.5rem;
+    font-size: 0.88rem;
+    color: var(--ink-light);
+    z-index: 3;
+    background: #fff;
+  }
+  .waiting-icon { font-size: 2rem; }
+
+  /* 結果 */
+  .result-card {
+    display: none;
+    background: var(--paper);
+    border-radius: 10px;
+    padding: 1.4rem;
+    margin-bottom: 1.2rem;
+    box-shadow: 0 2px 12px rgba(26,35,50,0.08);
+    text-align: center;
+  }
+  .result-card.show { display: block; }
+  .result-card h3 {
+    font-size: 1rem;
+    font-weight: 700;
+    margin-bottom: 1rem;
+    color: var(--ink);
+  }
+  .result-nums {
+    display: flex;
+    justify-content: center;
+    gap: 2rem;
+    margin-bottom: 1rem;
+    flex-wrap: wrap;
+  }
+  .r-num { text-align: center; }
+  .r-val {
+    font-family: 'Noto Serif JP', serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    line-height: 1;
+    margin-bottom: 0.2rem;
+  }
+  .r-label { font-size: 0.72rem; color: var(--ink-light); }
+  .result-msg {
+    font-size: 0.85rem;
+    color: var(--ink-mid);
+    background: var(--bg);
+    padding: 0.8rem 1rem;
+    border-radius: 6px;
+    line-height: 1.8;
+  }
+  .btn-retry {
+    display: inline-block;
+    margin-top: 1rem;
+    padding: 0.55rem 1.5rem;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    border-radius: 6px;
+    font-family: 'Noto Sans JP', sans-serif;
+    font-size: 0.88rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.15s;
+  }
+  .btn-retry:hover { background: #145090; }
+
+  /* 用語一覧 */
+  .terms-card {
+    display: none;
+    background: var(--paper);
+    border-radius: 10px;
+    overflow: hidden;
+    box-shadow: 0 2px 12px rgba(26,35,50,0.08);
+    margin-bottom: 1.2rem;
+  }
+  .terms-card.show { display: block; }
+  .terms-header {
+    background: var(--accent);
+    color: #fff;
+    padding: 0.7rem 1.2rem;
+    font-size: 0.85rem;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .terms-list {
+    padding: 0.8rem 1.2rem;
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 0.6rem;
+  }
+  .term-item {
+    background: var(--bg);
+    border-radius: 6px;
+    padding: 0.6rem 0.8rem;
+    font-size: 0.82rem;
+    line-height: 1.6;
+    border-left: 3px solid var(--accent);
+  }
+  .term-word {
+    font-weight: 700;
+    color: var(--accent);
+    display: block;
+    margin-bottom: 0.15rem;
+  }
+  .term-desc { color: var(--ink-mid); }
+
+  footer {
+    text-align: center;
+    padding: 1.5rem;
+    color: var(--ink-light);
+    font-size: 0.75rem;
+    border-top: 1px solid var(--border-light);
+    letter-spacing: 0.08em;
+  }
+
+  @media (max-width: 560px) {
+    .work-grid { grid-template-columns: repeat(3, 1fr); }
+    .control-bar { flex-direction: column; align-items: stretch; }
+    .speed-group { min-width: unset; }
+    .result-nums { gap: 1rem; }
+    .terms-list { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+
+<header>
+  <a class="back-link" href="https://proceedx.github.io/">← ポータルへ</a>
+  <h1>📘 高校入試 公民速読トレーニング</h1>
+  <p>重要用語を速読で覚える ／ 学習塾教材</p>
+</header>
+
+<div class="container">
+
+  <!-- 作品選択 -->
+  <div class="section-label">📂 単元を選択</div>
+  <div class="work-grid" id="workGrid"></div>
+
+  <!-- コントロール -->
+  <div class="control-bar">
+    <div class="speed-group">
+      <label>読む速さ</label>
+      <input class="speed-slider" type="range" id="speedSlider" min="1" max="10" value="4" oninput="updateSpeed()">
+      <span class="speed-label" id="speedLabel">ゆっくり</span>
+    </div>
+    <div class="font-group">
+      <label>文字</label>
+      <button class="font-btn s" id="fsS" onclick="setFont(13)">小</button>
+      <button class="font-btn m active-size" id="fsM" onclick="setFont(16)">中</button>
+      <button class="font-btn l" id="fsL" onclick="setFont(20)">大</button>
+    </div>
+    <div class="ctrl-btns">
+      <button class="btn-start" id="btnStart" onclick="toggleReading()">▶ スタート</button>
+      <button class="btn-reset" onclick="resetReading()">↺ リセット</button>
+    </div>
+  </div>
+
+  <!-- 読書エリア -->
+  <div class="reading-card">
+    <div class="reading-bar">
+      <span class="reading-bar-title" id="readingTitle">単元を選んでください</span>
+      <div class="reading-bar-right">
+        <div class="progress-bar-wrap"><div class="progress-bar-fill" id="progressFill"></div></div>
+        <span class="progress-pct" id="progressPct">0%</span>
+      </div>
+    </div>
+    <div class="scroll-win">
+      <div class="focus-line"></div>
+      <div class="waiting" id="waiting">
+        <div class="waiting-icon">📘</div>
+        <div>上の単元を選んで「スタート」を押してください</div>
+      </div>
+      <div class="scroll-content" id="scrollContent"></div>
+    </div>
+  </div>
+
+  <!-- 結果 -->
+  <div class="result-card" id="resultCard">
+    <h3>🎉 読み終わりました！</h3>
+    <div class="result-nums">
+      <div class="r-num"><span class="r-val" id="rTime">0</span><span class="r-label">秒</span></div>
+      <div class="r-num"><span class="r-val" id="rChars">0</span><span class="r-label">文字</span></div>
+      <div class="r-num"><span class="r-val" id="rCpm">0</span><span class="r-label">文字/分</span></div>
+      <div class="r-num"><span class="r-val" id="rTerms">0</span><span class="r-label">用語数</span></div>
+    </div>
+    <div class="result-msg" id="resultMsg"></div>
+    <button class="btn-retry" onclick="resetReading()">↺ もう一度</button>
+  </div>
+
+  <!-- 用語一覧 -->
+  <div class="terms-card" id="termsCard">
+    <div class="terms-header">
+      <span>📋 用語一覧（復習用）</span>
+      <span id="termsCount"></span>
+    </div>
+    <div class="terms-list" id="termsList"></div>
+  </div>
+
+</div>
+
+<footer>高校入試 公民速読トレーニング ／ 名作文学・学習ポータル</footer>
+
+<script>
+// ===== データ =====
+const WORKS = [
+  {
+    id: 1, title: '公民用語・経済', category: '経済',
+    lines: ["  【拡大再生産 】　拡大再生産 は　利潤の一部を投資にまわして，より大きな規模で生産をくり返すことである","  【株式会社 】　株式会社 は　資本が小額に分けられ，有限責任を負う株主によって組織される会社は企業のほとんどはこの形態をとる","  【カルテル 】　カルテル は　同じ種頬の産業部門の企業が独立を保ちながら価格や生産量などについて協定を結ぶことで独占の一種である","  【環境アセスメント】　公害を防ぐために、開発をはじめる前にその影響をあらかじめ調べておく影響評価は環境アセスメントである","  【間接税 】　間接税は　税金を納める者と，実際に税を負担する者が異なる税金で消費税・酒税・関税・たばこ税などである","  【管理通貨制度 】　管理通貨制度は　通貨の発行量を，国民経済の状況に応じて，政府や中央銀行が管理・統制する制度である","  【好景気 】　好景気 は　商品の売れゆきがよく，企業は生産をふやし，消費もさかんになり，失業者が減るような状態である","  【公債 】　公債 は　国や地方公共団体がその経費をまかなうために，借金をした場合に発行する証券である","  【高度経済成長】　高度経済成長は　国民経済の発展が大きな規模で進んでいる状態で1950年代後半から1970年代初めの日本経済の状態である","  【国民総生産 】　国民総生産 は　一国の経済の大きさを示すもので　一定期間に生産された一国の財およびサービスから中間生産物を差し引いたもの","  【財政投融資 】　財政投融資 は　郵便貯金や簡易保険の積立金などを，政府が民間企業などに投資したり，融資したりすることである","  【資本主義経済 】　資本主義経済 は　資本家が生産手段を所有し，労働者をやとって生産を行い，生産物はすべて資本家のものとなる経済のしくみである","  【消費者物価指数 】　消費者物価指数 は　小売価格の変動を示すために，基準時を100として表す指数で国民生活の内容を知るために重要である","  【租税】　国の歳入の中心となっているものは租税である","  【地方交付税交付金】　地方財政の歳入の中心は地方税・地方交付税交付金・国庫支出金である","  【地方税】　租税は、国税と地方税、直接税と間接税に分けられる","  【直接税 】　直接税は　税金を納める者と，実際に税を負担する者が同じである税金で所得税・法人税・相続税などである","  【独占禁止法 】　独占禁止法 は　市場の独占を禁止する法律　公正取引委員会が管理している","  【トラスト 】　トラスト は　同種の産業部門の企業が合併して巨大な独占企業が生まれることで企業合同ともいう","  【農業協同組合 】　農業協同組合 は　農民が集まって，農産物の販売・農薬肥料の購入・農業資金の融資などをする協同組合である","  【不景気 】　不景気は　商品の売れゆきが悪くなって，企業は生産を縮小し，失業者が増えるような状態のこと","  【プロレタリアート 】　プロレタリアート は　生産手段をもたず、生活のために労働力を売って生きていく人々のこと","  【労働組合法 】　労働組合法 は　労働者の団結権・団体交渉権・団体行動権の三権を保障するための法律"]
+  },
+  {
+    id: 2, title: '公民用語・国際', category: '国際',
+    lines: [" 【ＩＬＯ（国際労働機関)】　世界中の労働者の労働条件を改善したり労働者の人権を守る活動をしている国連の専門機関はＩＬＯである"," 【ＮＡＴＯ（北大西洋条約機構)】　1949年にアメリカと西ヨーロッパ諸国が成立させた軍事同盟はＮＡＴＯである"," 【ＯＤＡ】　政府開発援助をアルファベット３文字のＯＤＡである"," 【ＰＫＦ】　国連平和維持軍の略称はＰＫＦである"," 【ＷＨＯ（世界保健機関)】　世界中から伝染病をなくす活動など健康を守る国際協力を進めている国連の専門機関はＷＨＯである"," 【ＷＴＯ（世界貿易機関)】　ガットに代わって1995年に設立された自由貿易の実現に向けた機関はＷＴＯである"," 【安全保障理事会 】　安全保障理事会 は　国連の重要機関で、常任理事国5カ国（アメリカ・ロシア・中国・イギリス・フランス）と非常任理事国10カ国で構成される"," 【核拡散防止条約】　核兵器保有国の増加を防ぎ、核軍縮を推進するための条約は核拡散防止条約である"," 【核兵器禁止条約】　2017年国連で採択された条約で核兵器の開発・保有・使用を禁止したものは核兵器禁止条約である"," 【京都議定書】　1997年に採択された地球温暖化の防止のために先進国の温室効果ガスの排出量削減を義務付けた条約は京都議定書である"," 【国際連合憲章】　国際連合の基本原則を定めたものは国際連合憲章である"," 【国連平和維持活動 】　国連平和維持活動 は　国連が紛争地域などに送る軍隊や民間人の組織で、停戦監視などの活動をするものでＰＫＯと略す"," 【地球温暖化 】　地球温暖化 は　石油・石炭など化石燃料の大量消費により大気中に二酸化炭素が増加し地球全体の気温が上昇する現象"," 【パリ協定】　2015年に採択された気候変動に関する国際的な枠組みで、世界の平均気温の上昇を産業革命以前と比べて2℃未満に抑えることを目的としたものはパリ協定である"," 【非核三原則】　日本の核兵器に対する方針で、核兵器を「持たず・作らず・持ち込ませず」の三原則は非核三原則である"]
+  },
+  {
+    id: 3, title: '公民用語・裁判', category: '裁判',
+    lines: [" 【違憲立法審査権 】　違憲立法審査権 は　裁判所が，国会の制定した法律や内閣の制定した政令などが，憲法に違反していないかどうかを審査する権限"," 【最高裁判所　】　裁判所には最高裁判所と下級裁判所があり、下級裁判所には高等裁判所・地方裁判所・簡易裁判所および家庭裁判所がある"," 【三審制】　裁判の判決に納得できないとき、上級の裁判所に裁判をやり直してもらうしくみは三審制である"," 【自白】　証拠が自白だけの場合は有罪とはされない"," 【司法権】　三権のうちの司法権を受け持つのは裁判所だけである"," 【司法権の独立】　裁判所が他の権力から干渉を受けないで，独立して裁判を行うことは司法権の独立という"," 【上告】　高等裁判所の判決に不服で最高裁判所に訴えることを上告という"," 【弾劾裁判所 】　弾劾裁判所 は　国会が裁判官をやめさせることができる機関で、衆議院・参議院の各7名の裁判官訴追委員で構成される"," 【控訴】　第一審の判決に不服で第二審を求めることを控訴という"," 【被告】　訴えられた人を被告という（民事裁判の場合）"," 【被告人】　訴えられた人を被告人という（刑事裁判の場合）"," 【不服申し立て】　裁判の判決に不服の場合，上級の裁判所に訴えることを不服申し立てという"," 【弁護人】　刑事裁判において被告人の弁護を行う人を弁護人という"," 【裁判員制度 】　裁判員制度 は　2009年から始まった制度で、一般市民が刑事裁判に裁判員として参加するもの"," 【令状主義】　逮捕・捜索・押収を行う場合には、裁判官が発行する令状が必要であるという原則を令状主義という"," 【推定無罪】　裁判で有罪が確定するまでは無罪として扱われる原則を推定無罪という"," 【国民審査】　最高裁判所の裁判官が適切かどうかを国民が審査する制度を国民審査という"]
+  },
+  {
+    id: 4, title: '公民用語・生活', category: '生活',
+    lines: [" 【インフレーション 】　インフレーション は　商品の量にくらべて，通貨の量が増加して，物価が上昇し，貨幣の価値が下落する現象"," 【エンゲル係数 】　エンゲル係数 は　家計の消費支出の総額のうちに占める食料費の割合で生活水準が高くなると小さくなる"," 【核家族 】　核家族 は　夫婦とその未婚の子どもで成り立つ家族である"," 【環境権】　人間らしい生活ができる環境を求める権利は環境権である"," 【環境省】　公害防止の仕事の中心になっている国の役所は環境省である"," 【企業の社会的責任 】　企業の社会的責任 は　企業が社会に対して果たす責任のことで、CSRとも呼ばれる"," 【公害対策基本法】　1967年に制定された公害防止に関する基本的な法律は公害対策基本法である"," 【消費者基本法 】　消費者基本法 は　消費者の利益を守るための基本法で消費者の権利を明確にした法律"," 【消費者契約法 】　消費者契約法 は　事業者と消費者の間の不公平な契約から消費者を守るための法律"," 【少子高齢化 】　少子高齢化 は　出生率の低下と平均寿命の延びにより，子どもの数が減り高齢者の割合が増えること"," 【男女共同参画社会基本法】　男女が対等なパートナーとして社会に参画できる社会の実現に向けて1999年に制定された法律は男女共同参画社会基本法である"," 【デフレーション 】　デフレーション は　通貨の量に比べ商品の量が増加して，物価が下落し，貨幣の価値が上昇する現象"," 【電子商取引 】　電子商取引 は　インターネットを使って商品の売買をすることでＥコマースとも呼ばれる"," 【日本国憲法の三大原則】　日本国憲法の三大原則は国民主権・基本的人権の尊重・平和主義である"," 【バリアフリー 】　バリアフリー は　高齢者や障害者が生活しやすいよう，建物や道路などの障壁（バリア）をとり除くこと"," 【プライバシーの権利 】　プライバシーの権利 は　自分に関する情報をコントロールする権利"]
+  },
+  {
+    id: 5, title: '公民用語・政治', category: '政治',
+    lines: [" 【公聴会 】　公聴会 は　常任委員会において，重要な案件など必要なときに学識経験者や利害関係者をよんで，意見を聞く会"," 【40日】　衆議院が解散されると解散の日から40日以内に総選挙が行われる"," 【1947年5月】　日本国憲法が施行されたのは1947年5月である"," 【解散】　内閣は衆議院で内閣不信任の議決をされると10日以内に衆議院が解散されない限り総辞職しなければならない"," 【閣議 】　閣議 は　内閣が政治の方針を決める会議で内閣総理大臣が議長を務め，すべての国務大臣が出席して開かれる"," 【間接民主制 】　間接民主制 は　国民が選挙で代表者（議員）を選び，その代表者が話し合いで物事を決める政治のしくみ"," 【基本的人権 】　基本的人権 は　人が生まれながらに持っている権利で，日本国憲法では「侵すことのできない永久の権利」として保障している"," 【拒否権 】　拒否権 は　国連安全保障理事会で常任理事国が持っている，議決に反対できる権利"," 【国会 】　国会 は　国の最高の意思決定機関で「国権の最高機関」かつ「唯一の立法機関」である"," 【国民主権 】　国民主権 は　政治の最終的な決定権が国民にあるという考え方で，日本国憲法の三大原則の一つ"," 【三権分立 】　三権分立 は　国の権力を立法・行政・司法の三つに分け，それぞれが独立して互いに抑制し合うしくみ"," 【参議院 】　参議院 は　国会を構成する二院のうちの一つで定数248名，任期6年，解散なし"," 【住民投票 】　住民投票 は　地域の重要な問題について，住民が直接投票で意思を示す制度"," 【衆議院 】　衆議院 は　国会を構成する二院のうちの一つで定数465名，任期4年，解散あり"," 【条例 】　条例 は　地方公共団体（都道府県・市区町村）が，地方議会で定める法のこと"," 【選挙権 】　選挙権 は　選挙で投票する権利で，日本では18歳以上のすべての国民に与えられている"," 【大統領制 】　大統領制 は　立法府（議会）から独立した行政府の長（大統領）を直接選挙で選ぶ制度"," 【地方自治 】　地方自治 は　地域の政治を，その地域の住民が自分たちで決めるしくみ"," 【直接民主制 】　直接民主制 は　国民が直接，政治の意思決定に参加する制度"," 【天皇 】　天皇 は　日本国憲法で「日本国の象徴」かつ「日本国民統合の象徴」と定められている"," 【内閣不信任決議 】　内閣不信任決議 は　衆議院が内閣に対して不信任を表明する決議"," 【二院制 】　二院制 は　国会が衆議院と参議院の二つの院で構成されているしくみ"," 【被選挙権 】　被選挙権 は　選挙に立候補できる権利で，衆議院議員は25歳以上，参議院議員は30歳以上"," 【普通選挙 】　普通選挙 は　財産・性別・人種などにかかわらず，一定の年齢に達したすべての国民が選挙権を持つ制度"," 【プライマリーバランス 】　プライマリーバランス は　国債費を除いた歳出と，国債発行収入を除いた歳入のバランスのこと"]
+  }
+];
+
+// ===== 状態 =====
+let selectedWork = null;
+let isReading = false;
+let scrollTimer = null;
+let startTime = null;
+let currentOffset = 0;
+let totalHeight = 0;
+const speedLabels = ['とても遅い','遅い','やや遅い','ゆっくり','ふつう','やや速い','速い','かなり速い','とても速い','最速'];
+
+// ===== 初期化 =====
+function init() {
+  const grid = document.getElementById('workGrid');
+  grid.innerHTML = WORKS.map(w => `
+    <button class="work-btn" id="wb${w.id}" onclick="selectWork(${w.id})">
+      <span class="work-btn-cat">公民 / ${w.category}</span>
+      <span class="work-btn-title">${w.category}</span>
+      <span class="work-btn-info">${w.lines.length}用語</span>
+    </button>
+  `).join('');
+}
+
+// ===== 文字サイズ =====
+function setFont(size) {
+  document.documentElement.style.setProperty('--font-size', size + 'px');
+  ['S','M','L'].forEach(k => document.getElementById('fs'+k).classList.remove('active-size'));
+  if (size===13) document.getElementById('fsS').classList.add('active-size');
+  else if (size===16) document.getElementById('fsM').classList.add('active-size');
+  else document.getElementById('fsL').classList.add('active-size');
+}
+
+// ===== 速さ =====
+function updateSpeed() {
+  const v = document.getElementById('speedSlider').value;
+  document.getElementById('speedLabel').textContent = speedLabels[v-1];
+}
+
+// ===== 作品選択 =====
+function selectWork(id) {
+  selectedWork = WORKS.find(w => w.id === id);
+  document.querySelectorAll('.work-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('wb' + id).classList.add('active');
+  document.getElementById('readingTitle').textContent = `高校入試 ${selectedWork.title}`;
+  resetReading();
+  showTermsList();
+}
+
+// ===== 用語一覧 =====
+function showTermsList() {
+  if (!selectedWork) return;
+  const card = document.getElementById('termsCard');
+  const list = document.getElementById('termsList');
+  const count = document.getElementById('termsCount');
+
+  const items = selectedWork.lines.map(line => {
+    const m = line.match(/【(.+?)】(.+)/);
+    if (!m) return null;
+    return { word: m[1].trim(), desc: m[2].trim() };
+  }).filter(Boolean);
+
+  count.textContent = `${items.length}用語`;
+  list.innerHTML = items.map(item => `
+    <div class="term-item">
+      <span class="term-word">【${item.word}】</span>
+      <span class="term-desc">${item.desc}</span>
+    </div>
+  `).join('');
+  card.classList.add('show');
+}
+
+// ===== 用語ハイライト =====
+function highlightTerms(text) {
+  return text.replace(/【(.+?)】/g, '<span class="term">【$1】</span>');
+}
+
+// ===== リセット =====
+function resetReading() {
+  if (scrollTimer) clearInterval(scrollTimer);
+  isReading = false;
+  startTime = null;
+  currentOffset = 0;
+
+  const content = document.getElementById('scrollContent');
+  const waiting = document.getElementById('waiting');
+
+  document.getElementById('resultCard').classList.remove('show');
+  document.getElementById('progressFill').style.width = '0%';
+  document.getElementById('progressPct').textContent = '0%';
+  document.getElementById('btnStart').textContent = '▶ スタート';
+
+  if (selectedWork) {
+    const html = selectedWork.lines.map(l => `<div>${highlightTerms(l.trim())}</div>`).join('');
+    content.innerHTML = html;
+    content.style.transform = 'translateY(0px)';
+    waiting.style.display = 'none';
+  } else {
+    content.innerHTML = '';
+    waiting.style.display = 'flex';
+  }
+}
+
+// ===== スタート／一時停止 =====
+function toggleReading() {
+  if (!selectedWork) { alert('単元を選んでください'); return; }
+
+  if (isReading) {
+    clearInterval(scrollTimer);
+    isReading = false;
+    document.getElementById('btnStart').textContent = '▶ 再開';
+    return;
+  }
+
+  isReading = true;
+  document.getElementById('btnStart').textContent = '⏸ 一時停止';
+  document.getElementById('resultCard').classList.remove('show');
+  if (!startTime) startTime = Date.now();
+
+  const content = document.getElementById('scrollContent');
+  const win = document.querySelector('.scroll-win');
+  const fs = parseFloat(getComputedStyle(content).fontSize);
+  const lineH = fs * 2.4;
+  totalHeight = content.scrollHeight - win.clientHeight;
+
+  const sv = parseInt(document.getElementById('speedSlider').value);
+  const msPerLine = Math.round(2400 - (sv - 1) * 240);
+  const pxPerTick = lineH / (msPerLine / 50);
+
+  scrollTimer = setInterval(() => {
+    currentOffset += pxPerTick;
+    if (currentOffset >= totalHeight) {
+      currentOffset = totalHeight;
+      content.style.transform = `translateY(-${currentOffset}px)`;
+      clearInterval(scrollTimer);
+      isReading = false;
+      finishReading();
+      return;
+    }
+    content.style.transform = `translateY(-${currentOffset}px)`;
+    const pct = Math.round((currentOffset / totalHeight) * 100);
+    document.getElementById('progressFill').style.width = pct + '%';
+    document.getElementById('progressPct').textContent = pct + '%';
+  }, 50);
+}
+
+// ===== 終了 =====
+function finishReading() {
+  const elapsed = Math.round((Date.now() - startTime) / 1000);
+  const chars = selectedWork.lines.join('').length;
+  const cpm = Math.round(chars / (elapsed / 60));
+  const terms = selectedWork.lines.length;
+
+  document.getElementById('rTime').textContent = elapsed;
+  document.getElementById('rChars').textContent = chars;
+  document.getElementById('rCpm').textContent = cpm;
+  document.getElementById('rTerms').textContent = terms;
+  document.getElementById('btnStart').textContent = '▶ スタート';
+  document.getElementById('progressFill').style.width = '100%';
+  document.getElementById('progressPct').textContent = '100%';
+
+  let msg = '';
+  if (cpm < 300) msg = '丁寧に読めています！内容の理解を深めましょう。下の用語一覧で復習してください。';
+  else if (cpm < 600) msg = 'よいペースです！平均的な読書速度です。用語の意味をしっかり確認しましょう。';
+  else if (cpm < 1000) msg = '速い！速読の力が身についています。下の用語一覧で確認してみましょう。';
+  else msg = '素晴らしい速さです！内容も確認して完璧な速読を目指しましょう。';
+
+  document.getElementById('resultMsg').textContent = msg;
+  document.getElementById('resultCard').classList.add('show');
+  startTime = null;
+}
+
+init();
+updateSpeed();
+</script>
+</body>
+</html>
